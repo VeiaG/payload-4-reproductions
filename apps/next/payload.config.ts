@@ -9,6 +9,7 @@ import { buildConfig } from 'payload'
 import { Media } from './collections/Media'
 import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
+import { jobs } from './helpers/jobs'
 import { startMemoryMongo } from './helpers/memoryDb'
 import { DEV_USER, seed } from './helpers/seed'
 
@@ -35,6 +36,7 @@ export default buildConfig({
 	editor: lexicalEditor(),
 	collections: [Users, Media, Posts],
 	globals: [],
+	jobs,
 	admin: {
 		user: Users.slug,
 		autoLogin: { email: DEV_USER.email, password: DEV_USER.password },
