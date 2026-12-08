@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { cloudStoragePlugin } from '@payloadcms/plugin-cloud-storage'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { buildConfig } from 'payload'
 
@@ -10,6 +11,7 @@ import { Media } from './collections/Media'
 import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
 import { startMemoryMongo } from './helpers/memoryDb'
+import { memoryAdapter } from './helpers/memoryStorage'
 import { DEV_USER, seed } from './helpers/seed'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -35,6 +37,7 @@ export default buildConfig({
 	editor: lexicalEditor(),
 	collections: [Users, Media, Posts],
 	globals: [],
+	plugins: [cloudStoragePlugin({ collections: { media: { adapter: memoryAdapter, disableLocalStorage: true } } })],
 	admin: {
 		user: Users.slug,
 		autoLogin: { email: DEV_USER.email, password: DEV_USER.password },

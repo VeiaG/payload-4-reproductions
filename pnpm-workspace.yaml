@@ -12,6 +12,7 @@ catalog:
   '@payloadcms/db-mongodb': 4.0.0-beta.12
   '@payloadcms/db-sqlite': 4.0.0-beta.12
   '@payloadcms/next': 4.0.0-beta.12
+  '@payloadcms/plugin-cloud-storage': 4.0.0-beta.12
   '@payloadcms/richtext-lexical': 4.0.0-beta.12
   '@payloadcms/tanstack-start': 4.0.0-beta.12
   '@payloadcms/translations': 4.0.0-beta.12
