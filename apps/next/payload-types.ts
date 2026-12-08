@@ -329,6 +329,8 @@ export interface Post {
   id: string;
   title: string;
   content?: LexicalRichText<LexicalNodes_710265A3> | null;
+  publishedAt?: string | null;
+  publishedAt_tz?: SupportedTimezones;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -512,6 +514,8 @@ export interface MediaSelect<T extends boolean = true> {
 export interface PostsSelect<T extends boolean = true> {
   title?: T;
   content?: T;
+  publishedAt?: T;
+  publishedAt_tz?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
