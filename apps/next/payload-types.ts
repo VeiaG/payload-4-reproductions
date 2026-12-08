@@ -329,6 +329,21 @@ export interface Post {
   id: string;
   title: string;
   content?: LexicalRichText<LexicalNodes_710265A3> | null;
+  plain?: {
+    a?: string | null;
+  };
+  withEmptyDescription?: {
+    b?: string | null;
+  };
+  withFunctionDescription?: {
+    c?: string | null;
+  };
+  /**
+   * Static description
+   */
+  withStaticDescription?: {
+    d?: string | null;
+  };
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -512,6 +527,26 @@ export interface MediaSelect<T extends boolean = true> {
 export interface PostsSelect<T extends boolean = true> {
   title?: T;
   content?: T;
+  plain?:
+    | T
+    | {
+        a?: T;
+      };
+  withEmptyDescription?:
+    | T
+    | {
+        b?: T;
+      };
+  withFunctionDescription?:
+    | T
+    | {
+        c?: T;
+      };
+  withStaticDescription?:
+    | T
+    | {
+        d?: T;
+      };
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
